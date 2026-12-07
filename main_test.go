@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -618,13 +619,7 @@ func TestAptUpdateArgs(t *testing.T) {
 	}
 	wantFlags := []string{"Acquire::Check-Valid-Until=false", "APT::Get::AllowUnauthenticated=true"}
 	for _, flag := range wantFlags {
-		found := false
-		for _, arg := range eol {
-			if arg == flag {
-				found = true
-				break
-			}
-		}
+		found := slices.Contains(eol, flag)
 		if !found {
 			t.Errorf("aptUpdateArgs(buster) missing flag %q: got %v", flag, eol)
 		}

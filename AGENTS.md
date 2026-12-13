@@ -127,10 +127,17 @@ Run `grype sbom.json` to detect vulnerabilities in the release artefact before p
 
 ## Dependency Upgrade Policy
 
-Configure Renovate on this repository (see `renovate.json`):
-- Auto-merge security patches if all CI checks pass.
+Renovate, self-hosted by the repository owner (its configuration lives outside this
+repository; there is no `renovate.json` here), opens the update PRs. It covers the Go
+modules, the GitHub Actions and the tool versions pinned in the CI workflow env
+(`# renovate: datasource=... depName=...` annotations: Go toolchain, golangci-lint,
+govulncheck, syft, grype). On top of it:
+- Exception to the review rule for the Renovate bot only: its update PRs may be merged by
+  the bot itself once CI is green, when its policy marks the update for automerge (digest and
+  patch updates). Workflow tool pins and GitHub Actions are never automerged. Humans and
+  agents keep the review rule.
 - Human review required for minor and major version bumps.
-- Group updates by category (dev deps, prod deps, build tools).
+- The CI `GO_VERSION` pin and the `go` directive of `go.mod` move together in one PR.
 
 Cadence:
 - Critical CVE (CVSS ≥ 9.0): patch within 48 hours.

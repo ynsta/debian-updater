@@ -133,7 +133,7 @@ modules, the GitHub Actions and the tool versions pinned in the CI workflow env
 (`# renovate: datasource=... depName=...` annotations: Go toolchain, golangci-lint,
 govulncheck, syft, grype). On top of it:
 - Exception to the review rule for the Renovate bot only: its update PRs may be merged by
-  the bot itself once CI is green, when its policy marks the update for automerge (digest and
+  the bot itself once CI is green, when its policy marks the update for automerge (digest, pinDigest and
   patch updates). Workflow tool pins and GitHub Actions are never automerged. Humans and
   agents keep the review rule.
 - Human review required for minor and major version bumps.
